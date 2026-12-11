@@ -129,7 +129,7 @@ jobs:
 
       - name: Install stable toolchain
         if: hashFiles('tools/shipwright-version-stamp/Cargo.toml') != ''
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
           toolchain: stable
 
@@ -223,7 +223,7 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # stable
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
           toolchain: stable
           targets: ${{ matrix.rust_target }}
@@ -232,7 +232,7 @@ jobs:
         if: matrix.cross
         run: cargo install cross --locked --version 0.2.5
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: hashFiles('tools/validate-manifest/package.json') != ''
         with:
           node-version: 24
@@ -444,7 +444,7 @@ jobs:
           token: ${{ secrets.publish_token }}
           path: bucket-repo
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
