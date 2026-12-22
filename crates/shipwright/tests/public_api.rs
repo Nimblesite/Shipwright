@@ -134,7 +134,7 @@ fn dispatch_false_path_leaves_output_empty() -> Result<(), CliError> {
     let handled = dispatch(&args(&["prog", "serve"]), &mut out, &minimal_spec())?;
 
     assert!(!handled);
-    assert!(out.is_empty());
+    assert_eq!(out, [] as [u8; 0]);
     Ok(())
 }
 
