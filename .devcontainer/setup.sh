@@ -98,6 +98,9 @@ install_js_deps() {
     pnpm install --frozen-lockfile
     printf '%s\n' "$current" > "$stamp"
   fi
+  if [ ! -d tools/validate-manifest/node_modules ]; then
+    npm --prefix tools/validate-manifest install --no-audit --no-fund
+  fi
 }
 
 if [ "$(uname -s)" = Linux ]; then

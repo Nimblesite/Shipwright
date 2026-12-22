@@ -88,5 +88,15 @@
       "fixtures/manifests/sharplsp.json",
       "schemas/platforms.json"
     ]
+  },
+  "docs/specs/cloud-service-architecture.md": {
+    "defaultTicket": "SWR-SPEC-CLOUD-SERVICE-ARCHITECTURE",
+    "fixtures": [
+      "templates/gcp-cloud-run-service/README.md",
+      "templates/gcp-cloud-run-service/terraform/main.tf",
+      "templates/gcp-cloud-run-service/terraform/variables.tf",
+      "templates/gcp-cloud-run-service/terraform/outputs.tf",
+      "templates/gcp-cloud-run-service/terraform/versions.tf"
+    ]
   }
 }
