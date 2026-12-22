@@ -142,6 +142,7 @@ tools/
   shipwright-version-stamp/         # release-time version stamper
 templates/
   gh-actions/                      # downstream-project release/publish workflow templates
+  gcp-cloud-run-service/           # shared Terraform module for hosted services (SWR-SVC-*)
 examples/ci/                       # example consumer CI configurations
 tests/fixtures.test.mjs            # Node test runner over fixtures
 ```

@@ -47,6 +47,7 @@ Shipwright makes that consistent. Every product declares its deployable componen
 | `tools/shipwright-version-stamp/` | Cross-platform version-stamping CLI. |
 | `tools/validate-manifest/` | AJV-backed manifest validator. |
 | `templates/gh-actions/` | Reusable release workflow templates for downstream product repos. |
+| `templates/gcp-cloud-run-service/` | Shared Terraform module and layout standard for hosted Cloud Run services. |
 | `docs/specs/` | Contract and architecture specs. |
 | `docs/plans/` | Implementation plans. |
 
@@ -111,6 +112,7 @@ Each product declares its components in `shipwright.json`:
 - [Library Architecture](docs/specs/library-architecture.md)
 - [Acceptance Gates](docs/specs/acceptance-gates.md)
 - [Release Pipeline](docs/plans/release-pipeline.md)
+- [Cloud Setup](CLOUD-SETUP.md) (Claude Code, Google Antigravity, and OpenAI Codex from phone or web)
 
 ## License
 
