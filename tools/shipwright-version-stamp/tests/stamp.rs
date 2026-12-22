@@ -348,3 +348,23 @@ fn reports_read_error_from_broken_manifest_symlink() {
         .unwrap();
     assert_failure_contains(&out, "package.json");
 }
+
+#[test]
+fn preserves_missing_trailing_newline_in_package_json() {
+    let tmp = TempDir::new().unwrap();
+    write(
+        tmp.path(),
+        "package.json",
+        "{\n  \"name\": \"no-newline\",\n  \"version\": \"0.0.1\"\n}",
+    );
+
+    let out = Command::new(env!("CARGO_BIN_EXE_shipwright-version-stamp"))
+        .args(["--tag", "2.3.4", "--root"])
+        .arg(tmp.path())
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    let stamped = read(tmp.path(), "package.json");
+    assert!(stamped.contains("\"version\": \"2.3.4\""));
+    assert!(!stamped.ends_with('\n'));
+}
